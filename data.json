@@ -1,0 +1,325 @@
+{
+  "parts": [
+    {
+      "id": "ppbolts",
+      "n": 1,
+      "view": "main",
+      "step": 1,
+      "name": "Pressure plate bolts",
+      "qty": "6",
+      "status": "replace",
+      "use": "Hold the pressure plate to the flywheel.",
+      "action": "Pelican Parts recommends using new bolts.",
+      "torque": "23 Nm (17 ft-lb).",
+      "note": "Loosen and tighten in several stages, moving between bolts on opposite sides.",
+      "sources": [
+        "PEL",
+        "CH",
+        "D6"
+      ]
+    },
+    {
+      "id": "pressure",
+      "n": 2,
+      "view": "main",
+      "step": 2,
+      "name": "Pressure plate",
+      "qty": "1",
+      "status": "check",
+      "use": "Presses the clutch disc against the flywheel.",
+      "action": "Inspect it and replace it if worn. With a new clutch, LN Engineering recommends a new pressure plate, flywheel, and release bearing.",
+      "torque": "No separate tightening value.",
+      "note": "",
+      "sources": [
+        "LN",
+        "PEL"
+      ]
+    },
+    {
+      "id": "disc",
+      "n": 3,
+      "view": "main",
+      "step": 2,
+      "name": "Clutch disc",
+      "qty": "1",
+      "status": "check",
+      "use": "Connects the engine to the transmission when the clutch is engaged.",
+      "action": "Replace it if worn. LN Engineering recommends replacing the pressure plate, flywheel, and release bearing when fitting a new clutch.",
+      "torque": "No separate tightening value.",
+      "note": "Install the disc with a clutch alignment tool.",
+      "sources": [
+        "LN",
+        "PEL"
+      ]
+    },
+    {
+      "id": "fwbolts",
+      "n": 4,
+      "view": "main",
+      "step": 3,
+      "name": "Flywheel bolts",
+      "qty": "8",
+      "status": "replace",
+      "use": "Hold the flywheel to the crankshaft.",
+      "action": "Always install new bolts. Pelican Parts says these bolts are designed to stretch once.",
+      "torque": "Sources disagree. All checked torque sources give 25 Nm first, then either an extra 90 degrees or an extra 120 degrees.",
+      "note": "Check the final tightening angle for your specific car. The copied 2002 manual gives 90 degrees, while a RennTech answer about a 2003 car gives 120 degrees. The count of eight bolts comes from a forum discussion.",
+      "sources": [
+        "PEL",
+        "CH",
+        "RT",
+        "RL"
+      ]
+    },
+    {
+      "id": "flywheel",
+      "n": 5,
+      "view": "main",
+      "step": 4,
+      "name": "Dual-mass flywheel",
+      "qty": "1",
+      "status": "check",
+      "use": "Smooths the engine's rotation and holds the clutch.",
+      "action": "Check whether the two halves move and spring back correctly. Replace the flywheel if it fails this check. Pelican Parts recommends replacing its pilot bearing and seal if the flywheel itself is reused.",
+      "torque": "No separate tightening value.",
+      "note": "",
+      "sources": [
+        "LN",
+        "PEL"
+      ]
+    },
+    {
+      "id": "plugs",
+      "n": 6,
+      "view": "other",
+      "step": 5,
+      "name": "Camshaft end plugs",
+      "qty": "4",
+      "status": "replace",
+      "use": "Close the openings used to lock the camshafts in position.",
+      "action": "Install four new plugs.",
+      "torque": "Not verified.",
+      "note": "",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "tensioners",
+      "n": 7,
+      "view": "other",
+      "step": 5,
+      "name": "Timing chain tensioners",
+      "qty": "3",
+      "status": "check",
+      "use": "Keep the timing chains tight.",
+      "action": "Inspect them and replace worn tensioners or tensioners that made noise at startup. Put each tensioner back in its original location.",
+      "torque": "59 ft-lb (about 80 Nm), according to the LN Engineering kit instructions.",
+      "note": "Lock the crankshaft and camshafts before removing tensioners. LN Engineering's general guide removes all three on this engine. Its kit instructions remove two first and remove the third if needed.",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "washers",
+      "n": 8,
+      "view": "other",
+      "step": 5,
+      "name": "Tensioner sealing washers",
+      "qty": "1 per tensioner",
+      "status": "replace",
+      "use": "Seal the connection around each chain tensioner.",
+      "action": "Use new washers when reinstalling the tensioners.",
+      "torque": "Tightened together with the tensioners.",
+      "note": "",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "rms",
+      "n": 9,
+      "view": "main",
+      "step": 5,
+      "name": "Rear main seal",
+      "qty": "1",
+      "status": "replace",
+      "use": "Stops engine oil from leaking where the crankshaft exits the engine.",
+      "action": "LN Engineering recommends replacing it with the updated seal, even if the old one is not leaking.",
+      "torque": "No tightening value.",
+      "note": "Use the correct installation tool to set the depth, and do not touch the inner lip with bare fingers. LN Engineering's two guides place this replacement at different points: the general guide does it before removing the bearing cover, and the kit instructions do it after installing the new bearing.",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "casebolts",
+      "n": 10,
+      "view": "other",
+      "step": 5,
+      "name": "Rear engine case bolts",
+      "qty": "Not verified",
+      "status": "check",
+      "use": "Hold the rear of the engine case together.",
+      "action": "The LN Engineering kit instructions say to replace the accessible bolts with new coated bolts. The general guide says to replace them if any have been leaking.",
+      "torque": "Not verified.",
+      "note": "These bolts are drawn only to show the group. Their positions and number are not verified.",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "fb",
+      "n": 11,
+      "view": "main",
+      "step": 6,
+      "name": "Bearing cover bolts",
+      "qty": "3",
+      "status": "replace",
+      "use": "Hold the intermediate shaft bearing cover to the engine.",
+      "action": "Use three new coated bolts supplied with the new bearing.",
+      "torque": "10 Nm (7.5 ft-lb).",
+      "note": "The original three M6 x 25 bolts can be used temporarily to pull the cover into place. Then remove them and install the new bolts.",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "nut",
+      "n": 12,
+      "view": "main",
+      "step": 6,
+      "name": "Center nut",
+      "qty": "1",
+      "status": "replace",
+      "use": "Secures the bearing cover to the center of the intermediate shaft bearing.",
+      "action": "Use the 12-point nut supplied with the replacement bearing.",
+      "torque": "10 Nm (7.5 ft-lb).",
+      "note": "Apply sealant under the nut and liquid thread locker to the exposed threads after tightening.",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "flange",
+      "n": 13,
+      "view": "main",
+      "step": 7,
+      "name": "Intermediate shaft bearing cover",
+      "qty": "1",
+      "status": "check",
+      "use": "Covers the intermediate shaft bearing and holds its seal.",
+      "action": "Check the cover and its seals. The LN Engineering kit instructions describe installing a new cover, so check what your chosen kit includes.",
+      "torque": "No separate tightening value.",
+      "note": "Do not force the cover on. The intermediate shaft must be centered.",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "fseal",
+      "n": 14,
+      "view": "main",
+      "step": 7,
+      "name": "Bearing cover seal",
+      "qty": "1",
+      "status": "check",
+      "use": "Stops oil from leaking at the intermediate shaft bearing cover.",
+      "action": "Lubricate the seal and replace it if it is damaged.",
+      "torque": "No tightening value.",
+      "note": "",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "snap",
+      "n": 15,
+      "view": "main",
+      "step": 8,
+      "name": "Bearing retaining ring",
+      "qty": "1",
+      "status": "keep",
+      "use": "Holds the original single-row intermediate shaft bearing in place.",
+      "action": "Keep the original ring if the replacement bearing uses it. Some replacement bearings use a different retaining ring.",
+      "torque": "No tightening value.",
+      "note": "",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "bearing",
+      "n": 16,
+      "view": "main",
+      "step": 9,
+      "name": "Intermediate shaft bearing",
+      "qty": "1",
+      "status": "replace",
+      "use": "Supports the intermediate shaft, which helps drive the engine's timing chains.",
+      "action": "Replace it when doing this preventive repair. If the bearing has already started to fail, stop.",
+      "torque": "No tightening value.",
+      "note": "This demo covers the original single-row bearing in the 2002 to 2004 Carrera. If metal debris is found in the engine, LN Engineering says not to proceed with this replacement kit.",
+      "sources": [
+        "LN",
+        "KIT"
+      ]
+    },
+    {
+      "id": "engine",
+      "n": 17,
+      "view": "main",
+      "step": 0,
+      "name": "Engine case and shafts",
+      "qty": "",
+      "status": "keep",
+      "use": "Support the parts shown in this view.",
+      "action": "Leave in place. This demo does not split the engine case.",
+      "torque": "Not applicable.",
+      "note": "",
+      "sources": [
+        "LN"
+      ]
+    }
+  ],
+  "sources": {
+    "LN": [
+      "LN Engineering bearing repair guide",
+      "https://docs.lnengineering.com/article/110-the-ims-bearing-retrofit-procedure"
+    ],
+    "KIT": [
+      "LN Engineering replacement kit instructions",
+      "https://lnengineering.com/wp-content/uploads/2026/12/IMSR-Instruction-Warranty-2y-2026.pdf"
+    ],
+    "PEL": [
+      "Pelican Parts clutch replacement guide",
+      "https://www.pelicanparts.com/techarticles/Porsche-996-997-Carrera/44-TRANS-Clutch_Replacement/44-TRANS-Clutch_Replacement.htm"
+    ],
+    "CH": [
+      "2002 Carrera tightening specifications",
+      "https://charm.li/Porsche/2002/911%20Carrera%20Coupe%20%28996%29%20F6-3.6L/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Specifications/Tightening%20Torques/"
+    ],
+    "RT": [
+      "RennTech torque discussion for a 2003 Carrera",
+      "https://www.renntech.org/topic/32949-torque-specs-please/"
+    ],
+    "D6": [
+      "Design911 pressure plate bolt listing",
+      "https://www.design911.com/p/flywheel-to-clutch-pressure-plate-bolt-porsche-996-boxster-cayman-997-90006713103/"
+    ],
+    "RL": [
+      "Rennlist discussion of flywheel bolt counts",
+      "https://rennlist.com/forums/996-forum/237861-how-many-bolts-should-a-3-4l-flywheel-have.html"
+    ]
+  }
+}

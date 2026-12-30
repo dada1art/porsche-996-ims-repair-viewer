@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porsche 996.2 bearing repair</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Inter,Arial,sans-serif;color:#18212f;background:#f5f6f8}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid #d5dbe3;background:white;color:#18212f;border-radius:8px;padding:8px 12px}
+button:hover{border-color:#64748b}button:focus-visible,a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+button.active,button.primary{background:#172554;color:white;border-color:#172554}button:disabled{opacity:.4;cursor:default}
+header{padding:15px 22px;background:white;border-bottom:1px solid #dce1e8;display:flex;justify-content:space-between;align-items:center;gap:15px}
+h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#526071;font-size:13px}
+body{display:flex;flex-direction:column}main{flex:1;min-height:0;display:grid;grid-template-columns:245px minmax(0,1fr) 310px}
+aside{background:white;overflow:auto;padding:14px}.left{border-right:1px solid #dce1e8}.right{border-left:1px solid #dce1e8;padding:20px}
+h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:18px 0 6px;color:#526071}
+.part{display:flex;gap:9px;width:100%;align-items:center;text-align:left;border:0;padding:8px 7px;font-size:13px;border-radius:6px}
+.part.active{background:#e8eefc;color:#172554}.part.removed{opacity:.48}.part.removed>span:last-child{text-decoration:line-through}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
+.num{font-size:11px;color:#64748b;width:17px;flex:none}
+.center{display:flex;flex-direction:column;min-width:0;min-height:0}
+.toolbar{padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #e4e8ee;font-size:13px}
+.spacer{flex:1}.view{position:relative;flex:1;min-height:300px;background:radial-gradient(circle at 50% 40%,#ffffff,#e5eaf0);overflow:hidden}
+#canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.labels{position:absolute;inset:0;pointer-events:none}.label{position:absolute;transform:translate(-50%,-50%);width:25px;height:25px;border-radius:50%;padding:0;font-size:11px;font-weight:700;pointer-events:auto;background:#fff;box-shadow:0 1px 4px #0003;color:#172033}
+.label.active{background:#172554;color:white;border-color:white;z-index:3}
+.legend{position:absolute;top:12px;left:14px;display:flex;gap:13px;flex-wrap:wrap;font-size:12px;background:#ffffffdc;padding:8px 10px;border-radius:8px}
+.legend span{display:flex;gap:5px;align-items:center}
+.hint{position:absolute;bottom:10px;left:14px;right:14px;font-size:12px;color:#475569;pointer-events:none}
+.controls{background:white;padding:13px 16px;border-top:1px solid #dce1e8}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row input[type=range]{flex:1;min-width:100px;accent-color:#1d4ed8}
+.steptext{font-size:13px;line-height:1.45;margin:10px 0 0;color:#334155;min-height:38px}
+.detail h2{font-size:21px;line-height:1.25;margin:12px 0 8px}.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}
+p,li{line-height:1.5} .right p{font-size:14px;margin:0}.right .small{font-size:12px;color:#526071}
+.conflict{background:#fff7e6;border:1px solid #f0d9a8;padding:10px;border-radius:8px;margin-top:12px}
+.sources{margin-top:20px;border-top:1px solid #e5e7eb;padding-top:12px}.sources a{display:block;font-size:12px;margin:7px 0;color:#1d4ed8}
+footer{font-size:11px;color:#526071;line-height:1.45;margin-top:15px}
+@media(max-width:1000px){html,body{height:auto}main{display:flex;flex-direction:column;height:auto}.center{order:1;height:65vh;min-height:550px}.right{order:2}.left{order:3;max-height:400px}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div><h1>Porsche 996.2: intermediate shaft bearing repair</h1><p>2002 to 2004 Carrera 3.6 with a manual transmission. Start with the transmission already removed.</p></div><button id="download">Download short data for Claude</button></header>
+<main>
+<aside class="left"><h2>Parts in removal order</h2><div id="list"></div><footer>Original simplified model for learning. Shapes, sizes, and positions are estimates. This is not a factory drawing or a complete repair procedure.</footer></aside>
+<section class="center">
+<div class="toolbar"><button id="mainTab" class="active">Clutch, flywheel and bearing</button><button id="otherTab">Timing parts and case bolts</button><span class="spacer"></span><label><input type="checkbox" id="labelsOn" checked> Numbers</label><button id="reset">Reset</button></div>
+<div class="view" id="view"><canvas id="canvas" aria-label="Rotatable 3D view of engine repair parts"></canvas><div class="labels" id="labels"></div>
+<div class="legend"><span><i class="dot" style="background:#e66a32"></i>Replace or use new</span><span><i class="dot" style="background:#e6b83e"></i>Check or depends on kit</span><span><i class="dot" style="background:#6d93b8"></i>Keep</span></div>
+<div class="hint" id="hint">Drag to rotate. Scroll to zoom. Click a part or its number for details.</div></div>
+<div class="controls">
+<div class="row"><label for="explode">Separate parts</label><input id="explode" type="range" min="0" max="100" value="85"><button id="assembled">Assembled</button><button id="expanded">Expanded</button></div>
+<div class="row" style="margin-top:12px"><button id="prev">Previous step</button><button id="next" class="primary">Remove next parts</button><strong id="stepTitle"></strong></div>
+<p class="steptext" id="stepText"></p>
+</div></section>
+<aside class="right detail"><div id="detail" aria-live="polite"></div></aside>
+</main>
+<script>
+/*__THREE__*/
+</script>
+<script>
+const DATA=__DATA__;
+const parts=DATA.parts, sources=DATA.sources;
+const byId=Object.fromEntries(parts.map(p=>[p.id,p]));
+const colors={replace:0xe66a32,check:0xe6b83e,keep:0x6d93b8};
+const statusNames={replace:"Replace or use new",check:"Check or depends on kit",keep:"Keep"};
+const steps=[
+{title:"Ready to start",text:"The transmission has been removed. LN Engineering also recommends checking oil for metal debris and checking camshaft timing before starting.",view:"main"},
+{title:"Step 1: Remove the pressure plate bolts",text:"Loosen the six bolts gradually, moving between opposite sides. Support the pressure plate when removing the last bolt.",view:"main"},
+{title:"Step 2: Remove the pressure plate and clutch disc",text:"Take off the pressure plate and the clutch disc to expose the flywheel.",view:"main"},
+{title:"Step 3: Remove the flywheel bolts",text:"Hold the flywheel in place and remove its bolts. Use new flywheel bolts when putting it back.",view:"main"},
+{title:"Step 4: Remove the flywheel",text:"Remove the flywheel and inspect it for wear.",view:"main"},
+{title:"Step 5: Prepare the timing parts and rear main seal",text:"Lock the crankshaft and camshafts, then remove the chain tensioners. LN Engineering recommends changing the rear main seal as well. Its two guides differ on whether to change this seal before or after replacing the bearing.",view:"other"},
+{title:"Step 6: Remove the bearing cover bolts and nut",text:"Remove the three bolts around the intermediate shaft bearing cover and the single nut in its center.",view:"main"},
+{title:"Step 7: Remove the bearing cover",text:"Remove the cover and its seal. Do not force the cover if it will not come off.",view:"main"},
+{title:"Step 8: Remove the retaining ring",text:"Carefully remove the ring in front of the original single-row bearing. Keep it, because some replacement bearings reuse it.",view:"main"},
+{title:"Step 9: Remove the intermediate shaft bearing",text:"Pull out the bearing with a bearing puller. If the bearing has already started to fail, stop before removing it.",view:"main"}
+];
+let view="main",selected="fwbolts",step=0,explode=.85;
+const canvas=document.getElementById("canvas"),host=document.getElementById("view");
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});}
+catch(e){document.getElementById("hint").textContent="This browser could not start the 3D view. You can still select parts from the list.";}
+const scene=new THREE.Scene();
+const camera=new THREE.OrthographicCamera(-5,5,5,-5,.1,100);
+scene.background=new THREE.Color(0xedf0f4);
+scene.add(new THREE.HemisphereLight(0xffffff,0x677080,2.2));
+const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(5,8,10);scene.add(light);
+const fill=new THREE.DirectionalLight(0xffffff,1);fill.position.set(-6,2,-5);scene.add(fill);
+const groups={};
+function group(id,base,sep,primary=true){
+ if(!groups[id]||primary){const g=new THREE.Group();g.userData={id,base:new THREE.Vector3(...base),sep:new THREE.Vector3(...sep)};groups[id]=g;scene.add(g);}
+ return groups[id];
+}
+function mesh(g,geo,pos=[0,0,0],override=null){
+ const p=byId[g.userData.id];
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:override??colors[p.status],metalness:.25,roughness:.48}));
+ m.position.set(...pos);m.userData.id=p.id;g.add(m);return m;
+}
+function cyl(g,r,depth,pos=[0,0,0],segments=48,override=null,r2=r){
+ const geo=new THREE.CylinderGeometry(r,r2,depth,segments);geo.rotateZ(-Math.PI/2);
+ return mesh(g,geo,pos,override);
+}
+function ring(g,outer,inner,depth,pos=[0,0,0],start=0,end=Math.PI*2,override=null){
+ const sh=new THREE.Shape();
+ if(end-start>=Math.PI*2-.001){
+ sh.absarc(0,0,outer,0,Math.PI*2,false);
+ const h=new THREE.Path();h.absarc(0,0,inner,0,Math.PI*2,true);sh.holes.push(h);
+ }else{
+ sh.absarc(0,0,outer,start,end,false);sh.lineTo(inner*Math.cos(end),inner*Math.sin(end));sh.absarc(0,0,inner,end,start,true);sh.closePath();
+ }
+ const geo=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:false,curveSegments:32});
+ geo.translate(0,0,-depth/2);geo.rotateY(Math.PI/2);
+ return mesh(g,geo,pos,override);
+}
+function bolt(g,y,z,len=.55,r=.1){
+ cyl(g,r,len,[0,y,z],16);
+ cyl(g,r*1.65,.16,[len/2,y,z],6);
+}
+function bolts(g,n,radius,y=0,len=.55,r=.1){
+ for(let i=0;i<n;i++){let a=2*Math.PI*i/n+Math.PI/2;bolt(g,y+radius*Math.cos(a),radius*Math.sin(a),len,r);}
+}
+const I=-1.05;
+let g;
+g=group("engine",[-1,0,0],[-2.0,0,0]);
+const body=mesh(g,new THREE.BoxGeometry(1.3,4.1,4.8),[0,-.35,0],0x9aa5b2);
+ring(g,.65,.28,.3,[.8,.45,0],0,Math.PI*2,0x7c8998);
+cyl(g,.28,.65,[.9,.45,0],32,0x738091);
+ring(g,.52,.30,.2,[.75,I,0],0,Math.PI*2,0x7c8998);
+
+g=group("rms",[0,.45,0],[1.0,.45,0]);ring(g,.62,.29,.18);
+g=group("flywheel",[.48,.45,0],[3.0,.45,0]);
+ring(g,1.65,.22,.38);
+ring(g,1.73,1.60,.27,[-.06,0,0],0,Math.PI*2,0xc49c35);
+for(let i=0;i<8;i++){let a=2*Math.PI*i/8+Math.PI/2;cyl(g,.09,.405,[0,.48*Math.cos(a),.48*Math.sin(a)],12,0x554b35);}
+g=group("fwbolts",[.88,.45,0],[4.6,.45,0]);bolts(g,8,.48,0,.5,.075);
+g=group("disc",[.78,.45,0],[5.9,.45,0]);
+ring(g,1.38,.87,.12, [0,0,0],0,Math.PI*2,0xb89032);
+ring(g,.9,.23,.08);
+cyl(g,.4,.3,[0,0,0],32);
+for(let i=0;i<6;i++){let a=i*Math.PI/3;cyl(g,.17,.16,[0,.62*Math.cos(a),.62*Math.sin(a)],16,0x75663e);}
+g=group("pressure",[1.02,.45,0],[7.4,.45,0]);
+ring(g,1.55,.55,.3);
+for(let i=0;i<12;i++){let a=2*Math.PI*i/12;ring(g,1.12,.38,.08,[.19,0,0],a,a+.32,0xd0ad50);}
+g=group("ppbolts",[1.4,.45,0],[8.9,.45,0]);bolts(g,6,1.4,0,.45,.08);
+
+g=group("bearing",[.02,I,0],[.4,I-1.25,0]);
+ring(g,.4,.3,.25);ring(g,.18,.07,.25);
+for(let i=0;i<8;i++){let a=i*Math.PI/4;mesh(g,new THREE.SphereGeometry(.075,12,10),[0,.24*Math.cos(a),.24*Math.sin(a)]);}
+cyl(g,.07,.95,[.35,0,0],16);
+g=group("snap",[.18,I,0],[1.7,I-1.25,0]);ring(g,.43,.34,.06,[0,0,0],.2,Math.PI*2-.2);
+g=group("fseal",[.27,I,0],[3.0,I-1.25,0]);ring(g,.43,.12,.1);
+g=group("flange",[.37,I,0],[4.3,I-1.25,0]);ring(g,.66,.1,.16);
+g=group("fb",[.65,I,0],[5.9,I-1.25,0]);bolts(g,3,.5,0,.4,.055);
+g=group("nut",[.55,I,0],[5.9,I-2.4,0]);cyl(g,.18,.14,[0,0,0],6);
+
+// Separate schematic view. These positions do not represent actual engine locations.
+g=group("plugs",[-3,1.1,0],[-3,1.1,0]);
+for(let i=0;i<4;i++){cyl(g,.4,.35,[0,(i<2?.65:-.65),(i%2?.75:-.75)],40);}
+g=group("tensioners",[0,1.1,0],[0,1.1,0]);
+for(let i=0;i<3;i++){
+ let z=(i-1)*1.25;
+ cyl(g,.25,1.3,[-.25,0,z],24);
+ cyl(g,.4,.35,[.5,0,z],6);
+ cyl(g,.2,.3,[.8,0,z],24);
+}
+g=group("washers",[2.2,1.1,0],[3.3,1.1,0]);
+for(let i=0;i<3;i++)ring(g,.4,.25,.08,[0,0,(i-1)*1.25]);
+// Move washers downward? arrange below after defining.
+
+g=group("casebolts",[-3,-1.5,0],[-3,-1.5,0]);
+bolt(g,0,0,.8,.14);
+
+// Layout correction: keep each group spread horizontally.
+groups.plugs.userData.base.set(-4,0,0);groups.plugs.userData.sep.set(-4.7,0,0);
+groups.tensioners.userData.base.set(-.8,0,0);groups.tensioners.userData.sep.set(-1.1,0,0);
+groups.washers.userData.base.set(-.1,0,0);groups.washers.userData.sep.set(1.5,0,0);
+groups.casebolts.userData.base.set(3.7,0,0);groups.casebolts.userData.sep.set(4.1,0,0);
+
+let yaw=1.03,pitch=.30,zoom=1;
+function setView(v){
+ if(view!==v){view=v;yaw=v==="main"?1.03:.65;pitch=.30;zoom=1;}
+ document.getElementById("mainTab").classList.toggle("active",v==="main");
+ document.getElementById("otherTab").classList.toggle("active",v==="other");
+ document.getElementById("hint").textContent=v==="main"?"Drag to rotate. Scroll to zoom. Click a part or its number for details.":"These parts are shown separately for clarity. Their positions here do not match their actual locations on the engine.";
+ render();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex=n=>"#"+n.toString(16).padStart(6,"0");
+function removed(p){return p.step>0&&p.step<=step;}
+function select(id,switchView=true){
+ selected=id;const p=byId[id];
+ if(switchView && p.view!==view)setView(p.view);
+ updateUI();
+}
+function updateUI(){
+ document.getElementById("list").innerHTML=parts.map(p=>`<button class="part ${p.id===selected?"active":""} ${removed(p)?"removed":""}" data-id="${p.id}"><span class="num">${p.n}</span><i class="dot" style="background:${hex(colors[p.status])}"></i><span>${esc(p.name)}</span></button>`).join("");
+ const p=byId[selected];
+ document.getElementById("detail").innerHTML=`<span class="small">Part ${p.n}${p.qty?" · Quantity: "+esc(p.qty):""}</span><h2>${esc(p.name)}</h2><span class="badge" style="background:${hex(colors[p.status])}55">${statusNames[p.status]}</span>
+ <h3>What it does</h3><p>${esc(p.use)}</p><h3>What to do with it</h3><p>${esc(p.action)}</p>
+ ${p.torque.includes("Not applicable")||p.torque.startsWith("No ")?"":`<h3>Tightening value (torque)</h3><p>${esc(p.torque)}</p>`}
+ ${p.note?`<div class="${p.id==="fwbolts"?"conflict":""}"><h3 style="margin-top:${p.id==="fwbolts"?0:18}px">When putting it back or removing it</h3><p>${esc(p.note)}</p></div>`:""}
+ <div class="sources"><h3 style="margin-top:0">Sources</h3>${p.sources.map(k=>`<a href="${esc(sources[k][1])}" target="_blank" rel="noopener noreferrer">${esc(sources[k][0])}</a>`).join("")}</div>`;
+ document.getElementById("prev").disabled=step===0;
+ document.getElementById("next").disabled=step===steps.length-1;
+ document.getElementById("stepTitle").textContent=steps[step].title;
+ document.getElementById("stepText").textContent=steps[step].text;
+ render();
+}
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)select(b.dataset.id);});
+document.getElementById("labels").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)select(b.dataset.id);});
+const labelEls={};
+for(const p of parts){const b=document.createElement("button");b.className="label";b.dataset.id=p.id;b.textContent=p.n;b.title=p.name;b.setAttribute("aria-label",p.name);document.getElementById("labels").appendChild(b);labelEls[p.id]=b;}
+
+function frame(){
+ groups && Object.values(groups).forEach(g=>{
+ const p=byId[g.userData.id];
+ g.position.copy(g.userData.base).lerp(g.userData.sep,explode);
+ g.visible=p.view===view&&!removed(p);
+ g.traverse(o=>{if(o.isMesh){o.material.emissive.setHex(o.userData.id===selected?0x263b70:0x000000);o.material.emissiveIntensity=.65;}});
+ });
+ scene.updateMatrixWorld(true);
+ const w=host.clientWidth,h=host.clientHeight;
+ if(renderer)renderer.setSize(w,h,false);
+ // Frame the full expanded or assembled extent so the view stays stable during removal.
+ const box=new THREE.Box3();
+ Object.values(groups).forEach(g=>{if(byId[g.userData.id].view===view){box.expandByObject(g,true);}});
+ // Inactive/hidden objects are ignored by Box3 in some versions; compute from all matching objects directly.
+ box.makeEmpty();
+ Object.values(groups).forEach(g=>{
+ if(byId[g.userData.id].view!==view)return;
+ g.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));}});
+ });
+ const center=box.getCenter(new THREE.Vector3());
+ const dir=new THREE.Vector3(Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw)*Math.cos(pitch));
+ camera.position.copy(center).addScaledVector(dir,30);camera.up.set(0,1,0);camera.lookAt(center);camera.updateMatrixWorld(true);
+ const inv=camera.matrixWorldInverse;
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ Object.values(groups).forEach(g=>{
+ if(byId[g.userData.id].view!==view)return;
+ g.traverse(o=>{if(!o.isMesh)return;const b=o.geometry.boundingBox;
+ for(let i=0;i<8;i++){const v=new THREE.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+ minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y);}
+ });
+ });
+ const aspect=w/h;
+ let height=Math.max((maxY-minY)*1.35,(maxX-minX)*1.18/aspect)/zoom;
+ let cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+ camera.left=cx-height*aspect/2;camera.right=cx+height*aspect/2;camera.top=cy+height/2;camera.bottom=cy-height/2;
+ camera.updateProjectionMatrix();
+}
+function render(){
+ frame();
+ if(renderer)renderer.render(scene,camera);
+ const placed=[];
+ for(const p of parts){
+ const g=groups[p.id],el=labelEls[p.id];
+ if(!g.visible||!document.getElementById("labelsOn").checked){el.style.display="none";continue;}
+ const b=new THREE.Box3().setFromObject(g);
+ const v=b.getCenter(new THREE.Vector3());
+ // Put labels above each part, with small offsets if they overlap.
+ v.y=b.max.y;
+ v.project(camera);
+ let x=(v.x*.5+.5)*host.clientWidth,y=(-v.y*.5+.5)*host.clientHeight-15;
+ let tries=0;
+ while(placed.some(q=>Math.hypot(q[0]-x,q[1]-y)<27)&&tries<12){y-=28;tries++;}
+ placed.push([x,y]);
+ el.style.display="";el.style.left=Math.max(15,Math.min(host.clientWidth-15,x))+"px";el.style.top=Math.max(15,Math.min(host.clientHeight-15,y))+"px";
+ el.classList.toggle("active",p.id===selected);
+ }
+}
+function setExplode(v){explode=v;document.getElementById("explode").value=Math.round(v*100);render();}
+document.getElementById("explode").addEventListener("input",e=>setExplode(e.target.value/100));
+document.getElementById("assembled").onclick=()=>setExplode(0);
+document.getElementById("expanded").onclick=()=>setExplode(1);
+document.getElementById("mainTab").onclick=()=>setView("main");
+document.getElementById("otherTab").onclick=()=>setView("other");
+document.getElementById("labelsOn").onchange=render;
+document.getElementById("reset").onclick=()=>{step=0;view="main";yaw=1.03;pitch=.3;zoom=1;explode=.85;selected="fwbolts";document.getElementById("explode").value=85;setView("main");updateUI();};
+function changeStep(delta){
+ step=Math.max(0,Math.min(steps.length-1,step+delta));
+ const s=steps[step];setView(s.view);
+ const current=parts.find(p=>p.step===step);
+ if(current)selected=current.id;
+ updateUI();
+}
+document.getElementById("next").onclick=()=>changeStep(1);
+document.getElementById("prev").onclick=()=>changeStep(-1);
+let down=null;
+canvas.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-down.lastX,dy=e.clientY-down.lastY;down.lastX=e.clientX;down.lastY=e.clientY;if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>4)down.moved=true;if(down.moved){yaw-=dx*.008;pitch=Math.max(-1.2,Math.min(1.3,pitch+dy*.008));render();}});
+canvas.addEventListener("pointerup",e=>{if(down&&!down.moved){const r=canvas.getBoundingClientRect();const m=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const objs=[];Object.values(groups).filter(g=>g.visible).forEach(g=>g.traverse(o=>{if(o.isMesh)objs.push(o)}));const hits=ray.intersectObjects(objs,false);if(hits.length)select(hits[0].object.userData.id,false);}down=null;});
+canvas.addEventListener("pointercancel",()=>down=null);
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.6,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));render();},{passive:false});
+document.getElementById("download").onclick=()=>{const blob=new Blob([DATA.markdown],{type:"text/markdown"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="porsche-996-ims-repair.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+window.addEventListener("resize",render);
+setView("main");updateUI();
+
+if(location.hash){
+ const q=new URLSearchParams(location.hash.slice(1));
+ if(q.has("step")){for(let i=0;i<Number(q.get("step"));i++)changeStep(1);}
+ if(q.has("view"))setView(q.get("view"));
+ if(q.has("select"))select(q.get("select"));
+ if(q.has("explode"))setExplode(Number(q.get("explode")));
+}
+
+window.demo={parts,select,changeStep,setView,setExplode,get step(){return step},groups};
+</script>
+</body></html>

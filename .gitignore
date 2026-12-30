@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.log
+logs/
+*.har
+*.apk
+*.zip
+*.tar.gz
+.DS_Store
+.vscode/
+.idea/
+three.min.js
+three.min.js
+__pycache__/
